@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react'
 import { useRef } from 'react'
+import { useBeigeReveal } from '../../animations/useBeigeReveal'
 import { useScrollReveal } from '../../animations/useScrollReveal'
 import { useStaggerReveal } from '../../animations/useStaggerReveal'
 import { visibleProjects } from '../../lib/content'
@@ -9,6 +10,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 
 export function OriginalsSection() {
   const ref = useRef<HTMLElement>(null)
+  useBeigeReveal(ref)
   useScrollReveal(ref)
   useStaggerReveal(ref, { y: 60 })
 

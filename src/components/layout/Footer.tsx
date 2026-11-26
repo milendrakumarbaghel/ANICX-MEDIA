@@ -4,14 +4,25 @@ import { Link } from 'react-router'
 import { mainNav } from '../../app/navigation'
 import { locationLabel, phoneHref, siteConfig, whatsappHref } from '../../data/siteConfig'
 import { visibleCourses, visibleServices } from '../../lib/content'
-import { InstagramIcon, WhatsAppIcon, YouTubeIcon } from '../ui/BrandIcons'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon, YouTubeIcon } from '../ui/BrandIcons'
 import { Logo } from '../ui/Logo'
 
 const linkClass = 'link-underline text-[0.95rem] text-ink/75 hover:text-ink'
+const iconButtonClass = 'grid h-11 w-11 place-items-center rounded-full border border-line bg-paper transition-colors hover:border-ink'
 
-function ExternalLink({ href, children, className = linkClass }: { href: string; children: ReactNode; className?: string }) {
+function ExternalLink({
+  href,
+  children,
+  className = linkClass,
+  title,
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+  title?: string
+}) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} title={title}>
       {children}
       <span className="sr-only">(opens in a new tab)</span>
     </a>
@@ -30,11 +41,18 @@ export function Footer() {
         <div className="flex flex-col gap-6 lg:col-span-4">
           <Logo />
           <p className="max-w-sm text-[0.95rem] leading-relaxed text-muted">{description}</p>
-          <ul className="flex items-center gap-3" aria-label="Social media">
+          <ul className="flex flex-wrap items-center gap-3" aria-label="Social media">
+            <li>
+              <ExternalLink href={social.linkedin.url} className={iconButtonClass} title={social.linkedin.label}>
+                <LinkedInIcon size={18} />
+                <span className="sr-only">{social.linkedin.label}</span>
+              </ExternalLink>
+            </li>
             <li>
               <ExternalLink
                 href={social.instagram.url}
-                className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper transition-colors hover:border-ink"
+                className={iconButtonClass}
+                title={`Instagram (${social.instagram.handle})`}
               >
                 <InstagramIcon size={18} />
                 <span className="sr-only">Instagram {social.instagram.handle}</span>
@@ -42,15 +60,18 @@ export function Footer() {
             </li>
             {social.youtube.map((channel) => (
               <li key={channel.url}>
-                <ExternalLink
-                  href={channel.url}
-                  className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper transition-colors hover:border-ink"
-                >
+                <ExternalLink href={channel.url} className={iconButtonClass} title={`YouTube: ${channel.label}`}>
                   <YouTubeIcon size={18} />
                   <span className="sr-only">YouTube: {channel.label}</span>
                 </ExternalLink>
               </li>
             ))}
+            <li>
+              <ExternalLink href={social.facebook.url} className={iconButtonClass} title={social.facebook.label}>
+                <FacebookIcon size={18} />
+                <span className="sr-only">{social.facebook.label}</span>
+              </ExternalLink>
+            </li>
           </ul>
         </div>
 

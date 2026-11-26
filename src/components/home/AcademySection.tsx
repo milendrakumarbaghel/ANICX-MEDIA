@@ -1,6 +1,7 @@
 import { ArrowRight, GraduationCap } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router'
+import { useBeigeReveal } from '../../animations/useBeigeReveal'
 import { useScrollReveal } from '../../animations/useScrollReveal'
 import { useStaggerReveal } from '../../animations/useStaggerReveal'
 import { visibleCourses } from '../../lib/content'
@@ -10,6 +11,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 
 export function AcademySection() {
   const ref = useRef<HTMLElement>(null)
+  useBeigeReveal(ref)
   useScrollReveal(ref)
   useStaggerReveal(ref)
 

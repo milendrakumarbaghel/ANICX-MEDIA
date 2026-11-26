@@ -1,6 +1,7 @@
 import { ArrowUpRight, Box, Globe, GraduationCap } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router'
+import { useBeigeReveal } from '../../animations/useBeigeReveal'
 import { useScrollReveal } from '../../animations/useScrollReveal'
 import { useStaggerReveal } from '../../animations/useStaggerReveal'
 import { whatsappHref, WHATSAPP_TEMPLATES } from '../../data/siteConfig'
@@ -10,6 +11,7 @@ import { WhatsAppIcon } from '../ui/BrandIcons'
 
 export function ServicesSection() {
   const ref = useRef<HTMLElement>(null)
+  useBeigeReveal(ref)
   useScrollReveal(ref)
   useStaggerReveal(ref, { y: 24, stagger: 0.1 })
 
@@ -140,7 +142,7 @@ export function ServicesSection() {
         </div>
 
         {/* Social Media & Paid Ads Capacity Notice */}
-        <div data-reveal className="mt-8 rounded-2xl border border-line bg-paper/60 p-5 sm:p-6">
+        <div data-reveal className="mt-8 rounded-2xl border border-line bg-paper/80 p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <span className="eyebrow text-accent">Capacity Notice</span>

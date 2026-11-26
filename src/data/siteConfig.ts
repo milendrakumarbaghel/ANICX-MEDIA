@@ -72,6 +72,10 @@ export const siteConfig = {
   },
 
   social: {
+    linkedin: {
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/search/results/companies/?keywords=ANICX%20MEDIA%20%26%20DEVELOPMENT',
+    } satisfies SocialLink,
     instagram: {
       label: 'Instagram',
       url: 'https://www.instagram.com/anicx_media/',
@@ -81,15 +85,19 @@ export const siteConfig = {
       { label: 'Raaz Wali Raat', url: 'https://www.youtube.com/@Raazwaliraat', handle: '@Raazwaliraat' },
       { label: 'Panga Toonz', url: 'https://www.youtube.com/@Pangatoonz', handle: '@Pangatoonz' },
     ] satisfies SocialLink[],
+    facebook: {
+      label: 'Facebook',
+      url: 'https://www.facebook.com/profile.php?id=61595919286298',
+    } satisfies SocialLink,
   },
 
   brand: {
     colors: {
       paper: '#FFFFFF',
-      mist: '#F7F7F5',
+      mist: '#F4EDE2',
       ink: '#161616',
       muted: '#666666',
-      line: '#E9E9E7',
+      line: '#E6DDD0',
       accent: '#C7A15A',
       accentInk: '#84642A',
     },

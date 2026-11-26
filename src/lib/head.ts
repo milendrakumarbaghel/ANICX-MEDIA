@@ -154,7 +154,11 @@ export function organizationJsonLd(): Record<string, unknown> {
       ...(address.street ? { streetAddress: address.street } : {}),
       ...(address.postalCode ? { postalCode: address.postalCode } : {}),
     },
-    sameAs: [social.instagram.url, ...social.youtube.map((channel) => channel.url)],
+    sameAs: [
+      social.instagram.url,
+      ...social.youtube.map((channel) => channel.url),
+      social.facebook.url,
+    ],
   }
   if (url) data.url = url
   if (url && logo.src) data.logo = absoluteUrl(url, logo.src)
