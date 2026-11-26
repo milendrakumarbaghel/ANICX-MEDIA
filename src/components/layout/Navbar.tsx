@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router'
 import { mainNav, primaryHeaderAction } from '../../app/navigation'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { cn } from '../../lib/cn'
+import { TextRoll } from '../effects/TextRoll'
 import { ButtonLink } from '../ui/Button'
 import { Logo } from '../ui/Logo'
 import { MobileMenu } from './MobileMenu'
@@ -36,18 +37,26 @@ export function Navbar() {
       ref={headerRef}
       className="fixed inset-x-0 top-0 z-50"
     >
-      {/* Background lives on its own layer: a backdrop-filter on <header> itself
-          would become the containing block for the fixed mobile menu. */}
+      {/* Backgrounds live on their own layers: a backdrop-filter on <header>
+          itself would become the containing block for the fixed mobile menu.
+          Solid full-width bar while the mobile menu is open. */}
       <div
         aria-hidden="true"
         className={cn(
-          'absolute inset-0 -z-10 border-b transition-[background-color,box-shadow,border-color] duration-300',
-          scrolled || menuOpen
-            ? 'border-line bg-paper/90 shadow-[0_6px_24px_-18px_rgba(22,22,22,0.35)] backdrop-blur-md'
-            : 'border-transparent bg-paper/70 backdrop-blur-sm',
+          'absolute inset-0 -z-10 border-b transition-colors duration-300',
+          menuOpen ? 'border-line bg-paper' : 'border-transparent bg-transparent',
         )}
       />
-      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="shell relative flex h-[4.5rem] items-center justify-between gap-6">
+        {/* Once the page scrolls, the bar condenses into a floating liquid-glass capsule. */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            // Denser tint than the frost default keeps nav text crisp over the dark contact panel.
+            'liquid-glass liquid-glass-frost [--glass-bg:linear-gradient(140deg,rgb(255_255_255/0.9),rgb(255_255_255/0.76)_50%,rgb(255_255_255/0.86))] pointer-events-none absolute inset-x-2 inset-y-2 -z-10 rounded-full transition-[opacity,scale] duration-500 ease-out-soft sm:inset-x-4 md:inset-x-6',
+            scrolled && !menuOpen ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0',
+          )}
+        />
         <Logo onClick={closeMenu} />
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -60,7 +69,7 @@ export function Navbar() {
                     cn('link-underline text-[0.95rem] font-medium', isActive ? 'text-ink' : 'text-ink/75 hover:text-ink')
                   }
                 >
-                  {item.label}
+                  <TextRoll>{item.label}</TextRoll>
                 </NavLink>
               </li>
             ))}

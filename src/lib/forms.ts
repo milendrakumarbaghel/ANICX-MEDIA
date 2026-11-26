@@ -1,5 +1,6 @@
 import type { FieldError, FieldErrors, FieldValues, Resolver } from 'react-hook-form'
 import * as z from 'zod/mini'
+import { WHATSAPP_SOURCE_TAG } from '../data/siteConfig'
 
 /* ------------------------------------------------------------------------ */
 /* Netlify Forms                                                            */
@@ -157,7 +158,7 @@ export const timingOptions = [
 
 /**
  * Builds the readable WhatsApp text message for project enquiries.
- * Omit empty optional fields, ending with "Enquiry from ANICX website".
+ * Omit empty optional fields, ending with the source tag.
  */
 export function buildProjectWhatsAppMessage(values: ProjectEnquiryValues): string {
   const lines: string[] = ['Hello ANICX Media!', '', `Full Name: ${values.name}`, `Service: ${values.service}`]
@@ -176,7 +177,7 @@ export function buildProjectWhatsAppMessage(values: ProjectEnquiryValues): strin
     lines.push(`Reference URL: ${values.referenceUrl}`)
   }
 
-  lines.push('', 'Enquiry from ANICX website')
+  lines.push('', WHATSAPP_SOURCE_TAG)
   return lines.join('\n')
 }
 
@@ -207,6 +208,6 @@ export function buildCourseWhatsAppMessage(values: CourseEnquiryValues): string 
     lines.push(`Notes/Questions: ${values.message}`)
   }
 
-  lines.push('', 'Enquiry from ANICX website')
+  lines.push('', WHATSAPP_SOURCE_TAG)
   return lines.join('\n')
 }

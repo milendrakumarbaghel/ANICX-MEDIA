@@ -43,7 +43,7 @@ export function WorkCard({ item, sizes, priority, className, headingLevel = 'h3'
       {video && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-paper/95 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink shadow-sm transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1"
+          className="liquid-glass liquid-glass-frost pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink group-hover:-translate-y-1"
         >
           <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper">
             <Play size={14} fill="currentColor" />
@@ -76,11 +76,11 @@ export function WorkCard({ item, sizes, priority, className, headingLevel = 'h3'
             media
           )}
           <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-start justify-between gap-2">
-            <span className="rounded-full bg-paper/90 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-md">
+            <span className="liquid-glass liquid-glass-frost rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink">
               {item.kind === 'client-work' ? 'Client Work' : 'ANICX Original'}
             </span>
             {item.advisory ? (
-              <span className="rounded-full bg-ink/80 px-2.5 py-1 text-xs font-semibold text-paper backdrop-blur-sm">
+              <span className="liquid-glass liquid-glass-dark rounded-full px-2.5 py-1 text-xs font-semibold text-paper">
                 {item.advisory}
               </span>
             ) : null}

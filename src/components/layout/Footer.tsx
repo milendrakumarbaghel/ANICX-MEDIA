@@ -58,18 +58,26 @@ export function Footer() {
                 <span className="sr-only">Instagram {social.instagram.handle}</span>
               </ExternalLink>
             </li>
-            {social.youtube.map((channel) => (
-              <li key={channel.url}>
-                <ExternalLink href={channel.url} className={iconButtonClass} title={`YouTube: ${channel.label}`}>
-                  <YouTubeIcon size={18} />
-                  <span className="sr-only">YouTube: {channel.label}</span>
-                </ExternalLink>
-              </li>
-            ))}
+            {social.youtube
+              .filter((channel) => channel.label !== 'Raaz Wali Raat')
+              .map((channel) => (
+                <li key={channel.url}>
+                  <ExternalLink href={channel.url} className={iconButtonClass} title={`YouTube: ${channel.label}`}>
+                    <YouTubeIcon size={18} />
+                    <span className="sr-only">YouTube: {channel.label}</span>
+                  </ExternalLink>
+                </li>
+              ))}
             <li>
               <ExternalLink href={social.facebook.url} className={iconButtonClass} title={social.facebook.label}>
                 <FacebookIcon size={18} />
                 <span className="sr-only">{social.facebook.label}</span>
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={whatsapp} className={iconButtonClass} title={`WhatsApp (${contact.phone})`}>
+                <WhatsAppIcon size={18} />
+                <span className="sr-only">WhatsApp {contact.phone}</span>
               </ExternalLink>
             </li>
           </ul>

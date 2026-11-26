@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { siteConfig } from '../../data/siteConfig'
+import { ScrollProgressBar } from '../effects/AnimateUi'
+import { LiquidGlassFilter } from '../effects/LiquidGlass'
 import { VideoLightboxProvider } from '../ui/VideoLightbox'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
@@ -28,6 +30,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+        <LiquidGlassFilter />
+        <ScrollProgressBar />
         <Navbar />
         <main id="main" tabIndex={-1} className="flex-1 pt-[4.5rem] outline-none">
           {children}

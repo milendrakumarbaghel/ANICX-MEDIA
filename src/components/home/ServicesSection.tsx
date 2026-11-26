@@ -5,12 +5,15 @@ import { useBeigeReveal } from '../../animations/useBeigeReveal'
 import { useScrollReveal } from '../../animations/useScrollReveal'
 import { useStaggerReveal } from '../../animations/useStaggerReveal'
 import { whatsappHref, WHATSAPP_TEMPLATES } from '../../data/siteConfig'
+import { TiltCard } from '../effects/AnimateUi'
+import { useSpotlight } from '../effects/useSpotlight'
 import { ButtonLink } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
 import { WhatsAppIcon } from '../ui/BrandIcons'
 
 export function ServicesSection() {
   const ref = useRef<HTMLElement>(null)
+  useSpotlight(ref)
   useBeigeReveal(ref)
   useScrollReveal(ref)
   useStaggerReveal(ref, { y: 24, stagger: 0.1 })
@@ -80,10 +83,11 @@ export function ServicesSection() {
           {serviceCards.map((card) => {
             const Icon = card.icon
             return (
-              <div
+              <TiltCard
                 key={card.title}
-                data-stagger
-                className="group relative flex flex-col justify-between rounded-[var(--radius-card)] border border-line bg-paper p-7 transition-all duration-300 hover:border-ink hover:shadow-lg"
+                stagger
+                spotlight
+                contentClassName="group flex flex-col justify-between rounded-[var(--radius-card)] border border-line bg-paper p-7 transition-[border-color,box-shadow] duration-300 hover:border-ink hover:shadow-[0_24px_48px_-28px_rgba(22,22,22,0.35)]"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -136,7 +140,7 @@ export function ServicesSection() {
                     <span>Quick enquiry on WhatsApp</span>
                   </a>
                 </div>
-              </div>
+              </TiltCard>
             )
           })}
         </div>

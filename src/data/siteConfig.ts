@@ -136,11 +136,18 @@ export const siteConfig = {
 export type SiteConfig = typeof siteConfig
 
 /**
+ * Footer line appended to drafted WhatsApp enquiries to identify the source channel.
+ */
+export const WHATSAPP_SOURCE_TAG = 'Visitor comes from WhatsApp Enquiry (ANICX website)'
+
+/**
  * Builds a direct WhatsApp link to the configured WhatsApp number with encoded prefilled message.
  */
 export function whatsappHref(message: string = siteConfig.contact.whatsappMessage): string {
   const digits = siteConfig.contact.whatsapp.replace(/\D/g, '')
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
+  const trimmed = message.trim()
+  const fullMessage = trimmed.includes(WHATSAPP_SOURCE_TAG) ? trimmed : `${trimmed}\n\n${WHATSAPP_SOURCE_TAG}`
+  return `https://wa.me/${digits}?text=${encodeURIComponent(fullMessage)}`
 }
 
 export function phoneHref(): string {

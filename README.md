@@ -6,6 +6,7 @@ It's a clean, white, editorial site that showcases the studio's work, explains i
 
 - **Stack:** React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 8
 - **Motion:** GSAP + ScrollTrigger (`@gsap/react`), Lenis smooth scroll, Motion for React
+- **3D and effects:** Three.js (lazy-loaded scenes), Animate UI primitives, Thinking Orbs, CSS effects (text roll, border beam, perspective grid, spotlight cards)
 - **Forms:** React Hook Form + Zod (`zod/mini`), submitted to Netlify Forms
 - **Hosting:** Netlify. Every public page is prerendered to static HTML at build time.
 
@@ -52,6 +53,9 @@ src/
   animations/           GSAP config, Lenis, reveal/stagger/parallax/intro hooks
   components/
     animations/         RevealText, FadeIn, StaggerContainer, ParallaxImage, MagneticButton
+    effects/            ThreeStage (lazy Three.js canvas), Animate UI wrappers, TextRoll, BorderBeam, PerspectiveGrid, useSpotlight
+    three/              Three.js scenes (hero still life, gold wave field) + shared runtime. Dynamic import only.
+    lazy/               Heavy libraries loaded after hydration (Animate UI). Dynamic import only.
     layout/             Navbar, MobileMenu, Footer, WhatsAppButton, SiteLayout
     home/               Homepage sections
     portfolio/          WorkCard, CategoryFilter
@@ -171,3 +175,5 @@ Routing needs no rewrite rules: each route has its own `index.html`, and Netlify
 - **Brand colours** live in `src/data/siteConfig.ts` and are applied as CSS variables at runtime. Design tokens live in `src/styles/index.css` (`@theme`).
 - **When you change form fields,** update `public/__forms.html` too, or Netlify will drop the new fields.
 - **`@hookform/resolvers` isn't used.** Its current release has a broken optional-peer dependency graph on npm, so `src/lib/forms.ts` includes a 15-line typed Zod resolver instead.
+- **3D scenes and heavy effects are code-split on purpose.** `src/components/three/*` and `src/components/lazy/*` must only be reached through dynamic `import()` (see `ThreeStage` and `effects/AnimateUi.tsx`); `vite.config.ts` keeps them out of the shared `app` chunk. Three.js loads only when a scene nears the viewport, renders only while on screen, and shows a still frame for reduced motion.
+- **Animate UI uses `motion.*`, the app uses `m.*`.** Animate UI components render inside `AnimateUiScope` (a non-strict `LazyMotion`), and `vite.config.ts` aliases `motion/react` to `framer-motion` so the full `motion` component never lands in the initial bundle.

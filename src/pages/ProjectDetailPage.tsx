@@ -92,7 +92,7 @@ function ProjectDetail({ project }: { project: OriginalProject }) {
             <button
               type="button"
               onClick={() => open(video)}
-              className="group absolute bottom-5 left-5 inline-flex items-center gap-3 rounded-full bg-paper py-2 pl-2 pr-5 text-sm font-semibold text-ink shadow-lg transition-transform hover:-translate-y-0.5 sm:bottom-8 sm:left-8"
+              className="liquid-glass liquid-glass-frost group absolute bottom-5 left-5 inline-flex items-center gap-3 rounded-full py-2 pl-2 pr-5 text-sm font-semibold text-ink hover:-translate-y-0.5 sm:bottom-8 sm:left-8"
             >
               <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:scale-110">
                 <Play size={17} fill="currentColor" aria-hidden="true" />
@@ -190,7 +190,7 @@ function ProjectDetail({ project }: { project: OriginalProject }) {
                       <Thumbnail youtubeId={episode.youtubeId} alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" />
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-paper text-ink transition-transform duration-500 group-hover:scale-110"
+                        className="liquid-glass liquid-glass-dark grid place-items-center rounded-full text-paper absolute bottom-3 left-3 h-11 w-11 group-hover:scale-110"
                       >
                         <Play size={15} fill="currentColor" />
                       </span>

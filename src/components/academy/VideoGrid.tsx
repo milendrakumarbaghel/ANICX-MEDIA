@@ -24,7 +24,7 @@ export function VideoGrid({ videos }: VideoGridProps) {
               <Thumbnail youtubeId={video.youtubeId} alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" />
               <span
                 aria-hidden="true"
-                className="absolute bottom-3 left-3 grid h-10 w-10 place-items-center rounded-full bg-paper text-ink transition-transform duration-500 group-hover:scale-110"
+                className="liquid-glass liquid-glass-dark grid place-items-center rounded-full text-paper absolute bottom-3 left-3 h-11 w-11 group-hover:scale-110"
               >
                 <Play size={15} fill="currentColor" />
               </span>

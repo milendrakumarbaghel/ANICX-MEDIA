@@ -16,11 +16,25 @@ process.env.VITE_SITE_URL ||= process.env.URL || (vercelUrl ? `https://${vercelU
 const SHARED_APP = /[\\/]src[\\/](components|animations|lib|data|hooks)[\\/]/
 const FORM_MODULES =
   /[\\/]src[\\/](components[\\/]forms|lib[\\/]forms|components[\\/]academy[\\/]EnquirySection|components[\\/]home[\\/]AcademySection|components[\\/]services[\\/]ServiceDetailLayout)/
-const isSharedAppModule = (id: string) => SHARED_APP.test(id) && !FORM_MODULES.test(id)
+// Three.js scenes (components/three) and other heavy enhancements
+// (components/lazy, e.g. Animate UI) are only ever dynamically imported. They
+// must stay out of "app", or their libraries would load up front on every page.
+const LAZY_MODULES = /[\\/]src[\\/]components[\\/](three|lazy)[\\/]/
+const isSharedAppModule = (id: string) => SHARED_APP.test(id) && !FORM_MODULES.test(id) && !LAZY_MODULES.test(id)
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: [
+      // `motion/react` is a barrel over framer-motion that evaluates
+      // `const motion = fm.motion`. Once any lazy chunk (Animate UI) uses the
+      // full `motion` component, that line drags it and every Motion feature
+      // (~35 KB gzipped) into the initial bundle next to the app's `m` imports.
+      // Resolving straight to framer-motion (the same code) keeps it tree-shaken.
+      { find: /^motion\/react$/, replacement: 'framer-motion' },
+    ],
+  },
   ssr: {
     // Bundle every dependency into the prerender bundle so Node never has to
     // resolve browser-oriented ESM packages (gsap, lenis, motion) on its own.
@@ -45,6 +59,10 @@ export default defineConfig(({ isSsrBuild }) => ({
                 // Fewer, larger chunks: one request for icons and one for shared
                 // UI code instead of ~20 tiny ones competing with the hero image.
                 { name: 'icons', test: /node_modules[\\/]lucide-react[\\/]/, includeDependenciesRecursively: false },
+                // Used by both "app" (workflow) and form modules (submit state). Left
+                // ungrouped it lands in a page chunk and closes an import cycle
+                // (app → HomePage → form → app) that crashes the app on boot.
+                { name: 'orbs', test: /node_modules[\\/]@yogesharc[\\/]thinking-orbs[\\/]/, includeDependenciesRecursively: false },
                 { name: 'app', test: isSharedAppModule, includeDependenciesRecursively: false },
               ],
             },

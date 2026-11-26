@@ -1,3 +1,4 @@
+import { Orb } from '@yogesharc/thinking-orbs'
 import { ArrowRight, GraduationCap } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router'
@@ -6,6 +7,8 @@ import { useScrollReveal } from '../../animations/useScrollReveal'
 import { useStaggerReveal } from '../../animations/useStaggerReveal'
 import { visibleCourses } from '../../lib/content'
 import { CourseEnquiryForm } from '../forms/CourseEnquiryForm'
+import { BorderBeam } from '../effects/Decor'
+import { useSpotlight } from '../effects/useSpotlight'
 import { ButtonLink } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -14,6 +17,7 @@ export function AcademySection() {
   useBeigeReveal(ref)
   useScrollReveal(ref)
   useStaggerReveal(ref)
+  useSpotlight(ref)
 
   return (
     <section ref={ref} aria-labelledby="academy-preview-title" className="section-y bg-mist">
@@ -40,7 +44,8 @@ export function AcademySection() {
             <div
               key={course.slug}
               data-stagger
-              className="flex flex-col justify-between rounded-[var(--radius-card)] border border-line bg-paper p-6 transition-all hover:border-ink"
+              data-spotlight
+              className="flex flex-col justify-between rounded-[var(--radius-card)] border border-line bg-paper p-6 transition-colors hover:border-ink"
             >
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-mist px-3 py-1 text-xs font-semibold text-muted">
@@ -86,10 +91,14 @@ export function AcademySection() {
         </div>
 
         {/* Upcoming-Batch Interest Form */}
-        <div className="mt-16 rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-10 lg:p-12" data-reveal>
+        <div className="relative mt-16 rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-10 lg:p-12" data-reveal>
+          <BorderBeam duration={9} />
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="eyebrow text-accent">Upcoming Batches</span>
+              <span className="eyebrow inline-flex items-center gap-2 text-accent-ink">
+                <Orb state="waiting" size={18} />
+                Upcoming Batches
+              </span>
               <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
                 Register Your Interest
               </h3>

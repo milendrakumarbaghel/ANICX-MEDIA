@@ -48,6 +48,9 @@ export function WhatsAppButton() {
           className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#1f7a4d] text-paper shadow-[0_12px_30px_-10px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5 sm:right-8"
           aria-label="Chat with ANICX Media on WhatsApp"
         >
+          {/* Two soft rings ripple out now and then to draw the eye. */}
+          <span aria-hidden="true" className="pulse-ring text-[#1f7a4d]" />
+          <span aria-hidden="true" className="pulse-ring text-[#1f7a4d]" />
           <WhatsAppIcon size={26} />
         </m.a>
       )}

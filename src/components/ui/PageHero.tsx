@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { useIntro } from '../../animations/useIntro'
 import { cn } from '../../lib/cn'
+import { PerspectiveGrid } from '../effects/Decor'
 
 interface PageHeroProps {
   eyebrow: string
@@ -18,7 +19,8 @@ export function PageHero({ eyebrow, title, intro, actions, aside, className, chi
   useIntro(ref)
 
   return (
-    <section ref={ref} className={cn('shell pb-14 pt-12 md:pb-20 md:pt-20', className)}>
+    <section ref={ref} className={cn('shell relative isolate pb-14 pt-12 md:pb-20 md:pt-20', className)}>
+      <PerspectiveGrid className="inset-x-0 bottom-0 -z-10 h-[78%] opacity-80" />
       <p className="eyebrow" data-intro>
         {eyebrow}
       </p>

@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { cn } from '../../lib/cn'
+import { TextRoll } from '../effects/TextRoll'
 
 type Variant = 'primary' | 'secondary' | 'light' | 'ghost-light'
 
@@ -16,6 +17,11 @@ interface CommonProps {
 
 const classes = (variant: Variant, compact: boolean, arrow: boolean, className?: string) =>
   cn('btn', `btn-${variant}`, compact && 'btn-compact', !arrow && 'pr-6', className)
+
+/** Plain-text labels get the letter-roll hover; anything richer renders as-is. */
+function Label({ children }: { children: ReactNode }) {
+  return typeof children === 'string' ? <TextRoll>{children}</TextRoll> : <span>{children}</span>
+}
 
 function ArrowBubble({ external }: { external?: boolean }) {
   const Icon = external ? ArrowUpRight : ArrowRight
@@ -39,7 +45,7 @@ export function ButtonLink({ to, children, variant = 'primary', compact = false,
   const isExternal = external ?? /^(https?:|mailto:|tel:)/.test(to)
   const content = (
     <>
-      <span>{children}</span>
+      <Label>{children}</Label>
       {arrow && <ArrowBubble external={isExternal && to.startsWith('http')} />}
     </>
   )
@@ -72,7 +78,7 @@ interface ButtonProps extends CommonProps, Omit<ButtonHTMLAttributes<HTMLButtonE
 export function Button({ children, variant = 'primary', compact = false, arrow = true, className, type = 'button', ...rest }: ButtonProps) {
   return (
     <button type={type} className={classes(variant, compact, arrow, className)} {...rest}>
-      <span>{children}</span>
+      <Label>{children}</Label>
       {arrow && <ArrowBubble />}
     </button>
   )

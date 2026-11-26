@@ -4,6 +4,9 @@ import { useScrollReveal } from '../../animations/useScrollReveal'
 import { useStaggerReveal } from '../../animations/useStaggerReveal'
 import { clientChannels } from '../../data/clients'
 import { whatsappHref, WHATSAPP_TEMPLATES } from '../../data/siteConfig'
+import { TiltCard } from '../effects/AnimateUi'
+import { BorderBeam } from '../effects/Decor'
+import { useSpotlight } from '../effects/useSpotlight'
 import { ButtonLink } from '../ui/Button'
 import { SectionHeading } from '../ui/SectionHeading'
 import { WhatsAppIcon, YouTubeIcon } from '../ui/BrandIcons'
@@ -12,6 +15,7 @@ import { useVideoLightbox } from '../ui/videoLightboxContext'
 export function SelectedWork() {
   const ref = useRef<HTMLElement>(null)
   const { open } = useVideoLightbox()
+  useSpotlight(ref)
   useScrollReveal(ref)
   useStaggerReveal(ref, { y: 24, stagger: 0.08 })
 
@@ -49,7 +53,8 @@ export function SelectedWork() {
         />
 
         {/* Featured Website Development Case: hotelshantione.in */}
-        <div data-reveal className="mt-12 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-mist">
+        <div data-reveal className="relative mt-12 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-mist">
+          <BorderBeam />
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="p-6 sm:p-10 lg:col-span-6 lg:p-12">
               <div className="flex flex-wrap items-center gap-3">
@@ -105,7 +110,7 @@ export function SelectedWork() {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
               />
-              <div className="absolute bottom-4 right-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur-md">
+              <div className="liquid-glass liquid-glass-frost absolute bottom-4 right-4 rounded-full px-3.5 py-1.5 text-xs font-semibold text-ink">
                 Live at hotelshantione.in
               </div>
             </div>
@@ -128,10 +133,12 @@ export function SelectedWork() {
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {animationContributions.map((item) => (
-              <div
+              <TiltCard
                 key={item.title}
-                data-stagger
-                className="group flex flex-col justify-between rounded-[var(--radius-card)] border border-line bg-paper p-5 transition-all hover:border-ink"
+                stagger
+                spotlight
+                maxTilt={4}
+                contentClassName="group flex flex-col justify-between rounded-[var(--radius-card)] border border-line bg-paper p-5 transition-colors hover:border-ink"
               >
                 <div className="relative aspect-video overflow-hidden rounded-xl bg-ink">
                   <img
@@ -149,11 +156,11 @@ export function SelectedWork() {
                     className="absolute inset-0 grid place-items-center bg-ink/20 opacity-90 transition-opacity hover:opacity-100"
                     aria-label={`Play ${item.title}`}
                   >
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-paper text-ink shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <span className="liquid-glass liquid-glass-dark grid h-14 w-14 place-items-center rounded-full text-paper group-hover:scale-110">
                       <Play size={18} fill="currentColor" />
                     </span>
                   </button>
-                  <span className="absolute bottom-3 left-3 rounded-md bg-ink/80 px-2 py-1 text-[11px] font-semibold text-paper backdrop-blur-sm">
+                  <span className="liquid-glass liquid-glass-dark absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold text-paper">
                     {item.category}
                   </span>
                 </div>
@@ -181,7 +188,7 @@ export function SelectedWork() {
                     <span>Enquire about similar animation</span>
                   </a>
                 </div>
-              </div>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -203,7 +210,8 @@ export function SelectedWork() {
               <div
                 key={client.name}
                 data-stagger
-                className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-5 transition-all hover:border-ink"
+                data-spotlight
+                className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-ink"
               >
                 <div>
                   <div className="flex items-center justify-between">

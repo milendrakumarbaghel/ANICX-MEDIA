@@ -37,16 +37,16 @@ export function FilmShowcase({ project, reverse = false, headingLevel = 'h3' }: 
           </div>
         )}
         <div className="absolute left-4 top-4 flex flex-wrap gap-2 sm:left-6 sm:top-6">
-          <span className="rounded-full bg-paper/95 px-3 py-1.5 text-xs font-semibold text-ink">{project.format}</span>
+          <span className="liquid-glass liquid-glass-frost rounded-full px-3 py-1.5 text-xs font-semibold text-ink">{project.format}</span>
           {project.advisory && (
-            <span className="rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-paper">{project.advisory}</span>
+            <span className="liquid-glass liquid-glass-dark rounded-full px-3 py-1.5 text-xs font-semibold text-paper">{project.advisory}</span>
           )}
         </div>
         {video && (
           <button
             type="button"
             onClick={() => open(video)}
-            className="group absolute bottom-4 right-4 inline-flex items-center gap-3 rounded-full bg-paper py-2 pl-2 pr-5 text-sm font-semibold text-ink shadow-lg transition-transform duration-300 hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
+            className="liquid-glass liquid-glass-frost group absolute bottom-4 right-4 inline-flex items-center gap-3 rounded-full py-2 pl-2 pr-5 text-sm font-semibold text-ink hover:-translate-y-0.5 sm:bottom-6 sm:right-6"
           >
             <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:scale-110">
               <Play size={16} fill="currentColor" aria-hidden="true" />

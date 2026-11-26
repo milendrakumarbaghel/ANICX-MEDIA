@@ -4,8 +4,12 @@ import { MEDIA, gsap, useGSAP } from '../../animations/gsapConfig'
 import { useScrollReveal } from '../../animations/useScrollReveal'
 import { locationLabel, phoneHref, siteConfig, whatsappHref } from '../../data/siteConfig'
 import { RevealText } from '../animations/RevealText'
+import { ThreeStage } from '../effects/ThreeStage'
 import { WhatsAppIcon } from './BrandIcons'
 import { ButtonLink } from './Button'
+
+// Module-level so ThreeStage gets a stable loader and never re-mounts the scene.
+const loadWaveField = () => import('../three/WaveFieldScene')
 
 interface ContactCtaProps {
   title?: string[]
@@ -53,6 +57,12 @@ export function ContactCta({
         data-cta-panel
         className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-paper will-change-transform sm:px-12 md:py-24 lg:px-20"
       >
+        {/* Three.js field of gold dots rolling along the bottom of the panel. */}
+        <ThreeStage
+          load={loadWaveField}
+          className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_top,#000_10%,rgb(0_0_0/0.55)_45%,transparent_80%)]"
+        />
+
         {/* Subtle decorative rings */}
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border border-paper/10 md:-right-24" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 -z-10 h-[22rem] w-[22rem] rounded-full border border-accent/40 md:right-0" />
@@ -83,7 +93,7 @@ export function ContactCta({
 
           <a
             href={tel}
-            className="inline-flex items-center gap-2 rounded-full border border-paper/30 bg-paper/10 px-6 py-3.5 text-sm font-semibold text-paper backdrop-blur-md transition-colors hover:border-paper hover:bg-paper/20"
+            className="liquid-glass liquid-glass-dark inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-paper"
           >
             <Phone size={16} />
             <span>Call {siteConfig.contact.phone}</span>
@@ -93,7 +103,7 @@ export function ContactCta({
             href={siteConfig.contact.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-paper/20 px-5 py-3.5 text-sm font-medium text-paper/80 transition-colors hover:border-paper hover:text-paper"
+            className="liquid-glass liquid-glass-dark inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium text-paper/90 hover:text-paper"
           >
             <MapPin size={16} />
             <span>View Location on Maps</span>

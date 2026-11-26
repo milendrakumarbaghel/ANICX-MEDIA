@@ -1,4 +1,5 @@
-import { CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react'
+import { Orb } from '@yogesharc/thinking-orbs'
+import { CircleAlert, CircleCheck } from 'lucide-react'
 import { useEffect, useRef, type RefObject } from 'react'
 import { HONEYPOT_FIELD } from '../../lib/forms'
 import { siteConfig } from '../../data/siteConfig'
@@ -24,7 +25,7 @@ export function SubmitButton({ submitting, label }: { submitting: boolean; label
     <Button type="submit" disabled={submitting} aria-disabled={submitting} className="w-full justify-between disabled:opacity-80 sm:w-auto">
       {submitting ? (
         <span className="inline-flex items-center gap-2">
-          <LoaderCircle size={18} className="animate-spin" aria-hidden="true" /> Sending…
+          <Orb state="working" size={20} /> Sending…
         </span>
       ) : (
         label

@@ -13,9 +13,11 @@
     "check": "npm run typecheck && npm run lint && npm run build"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@gsap/react": "^2.1.2",
+    "@yogesharc/thinking-orbs": "^0.1.2",
     "gsap": "^3.15.0",
     "lenis": "^1.3.27",
     "lucide-react": "^1.61.0",
@@ -24,6 +26,7 @@
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.90.0",
     "react-router": "^8.5.0",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -32,6 +35,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
